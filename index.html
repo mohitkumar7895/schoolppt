@@ -13,357 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <style>
-      :root {
-        --navy: #1a365d;
-        --navy-dark: #0f2744;
-        --navy-light: #2c5282;
-        --gold: #c9a227;
-        --gold-light: #e8c547;
-        --gold-dark: #a68520;
-        --bg: #ffffff;
-        --bg-subtle: #f7fafc;
-        --text: #1a202c;
-        --text-muted: #4a5568;
-        --border: #e2e8f0;
-        --card: #f8fafc;
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: "DM Sans", sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        overflow: hidden;
-      }
-
-      h1,
-      h2,
-      h3,
-      h4 {
-        font-family: "Outfit", sans-serif;
-      }
-
-      .slide {
-        width: 100vw;
-        height: 100vh;
-        position: absolute;
-        top: 0;
-        left: 0;
-        opacity: 0;
-        visibility: hidden;
-        transition:
-          opacity 0.5s ease,
-          visibility 0.5s ease;
-        display: flex;
-        flex-direction: column;
-        background: var(--bg);
-      }
-
-      .slide.active {
-        opacity: 1;
-        visibility: visible;
-      }
-
-      .slide-content {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 3rem 4rem;
-        max-width: 1400px;
-        margin: 0 auto;
-        width: 100%;
-      }
-
-      .gold-accent {
-        color: var(--gold);
-      }
-
-      .navy-text {
-        color: var(--navy);
-      }
-
-      .gold-bg {
-        background: linear-gradient(
-          135deg,
-          var(--gold) 0%,
-          var(--gold-light) 100%
-        );
-      }
-
-      .navy-bg {
-        background: linear-gradient(
-          135deg,
-          var(--navy) 0%,
-          var(--navy-light) 100%
-        );
-      }
-
-      .premium-shadow {
-        box-shadow:
-          0 10px 40px rgba(26, 54, 93, 0.12),
-          0 2px 10px rgba(26, 54, 93, 0.08);
-      }
-
-      .card-hover {
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
-      }
-
-      .card-hover:hover {
-        transform: translateY(-4px);
-        box-shadow:
-          0 20px 50px rgba(26, 54, 93, 0.15),
-          0 5px 15px rgba(26, 54, 93, 0.1);
-      }
-
-      .feature-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(
-          135deg,
-          var(--navy) 0%,
-          var(--navy-light) 100%
-        );
-        color: white;
-      }
-
-      .price-tag {
-        background: linear-gradient(
-          135deg,
-          var(--gold) 0%,
-          var(--gold-light) 100%
-        );
-        color: var(--navy-dark);
-        font-weight: 700;
-        padding: 0.5rem 1.5rem;
-        border-radius: 8px;
-        display: inline-block;
-      }
-
-      .price-large {
-        font-size: 2rem;
-        font-family: "Outfit", sans-serif;
-      }
-
-      /* Navigation */
-      .nav-container {
-        position: fixed;
-        bottom: 2rem;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        background: white;
-        padding: 0.75rem 1.5rem;
-        border-radius: 50px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        z-index: 1000;
-      }
-
-      .nav-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        border: none;
-        background: var(--bg-subtle);
-        color: var(--navy);
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.2s ease;
-      }
-
-      .nav-btn:hover {
-        background: var(--navy);
-        color: white;
-      }
-
-      .nav-btn:disabled {
-        opacity: 0.3;
-        cursor: not-allowed;
-      }
-
-      .slide-indicator {
-        display: flex;
-        gap: 6px;
-      }
-
-      .dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--border);
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .dot.active {
-        background: var(--gold);
-        width: 24px;
-        border-radius: 4px;
-      }
-
-      /* Background patterns */
-      .pattern-grid {
-        background-image:
-          linear-gradient(rgba(26, 54, 93, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(26, 54, 93, 0.03) 1px, transparent 1px);
-        background-size: 40px 40px;
-      }
-
-      .hero-shape {
-        position: absolute;
-        border-radius: 50%;
-        opacity: 0.1;
-      }
-
-      /* Animations */
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes fadeInLeft {
-        from {
-          opacity: 0;
-          transform: translateX(-30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
-      }
-
-      @keyframes scaleIn {
-        from {
-          opacity: 0;
-          transform: scale(0.9);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-
-      .slide.active .animate-item {
-        animation: fadeInUp 0.6s ease forwards;
-      }
-
-      .slide.active .animate-item:nth-child(1) {
-        animation-delay: 0.1s;
-      }
-      .slide.active .animate-item:nth-child(2) {
-        animation-delay: 0.2s;
-      }
-      .slide.active .animate-item:nth-child(3) {
-        animation-delay: 0.3s;
-      }
-      .slide.active .animate-item:nth-child(4) {
-        animation-delay: 0.4s;
-      }
-      .slide.active .animate-item:nth-child(5) {
-        animation-delay: 0.5s;
-      }
-      .slide.active .animate-item:nth-child(6) {
-        animation-delay: 0.6s;
-      }
-
-      .slide.active .animate-scale {
-        animation: scaleIn 0.5s ease forwards;
-        animation-delay: 0.2s;
-        opacity: 0;
-      }
-
-      .stagger-1 {
-        animation-delay: 0.1s !important;
-      }
-      .stagger-2 {
-        animation-delay: 0.2s !important;
-      }
-      .stagger-3 {
-        animation-delay: 0.3s !important;
-      }
-      .stagger-4 {
-        animation-delay: 0.4s !important;
-      }
-      .stagger-5 {
-        animation-delay: 0.5s !important;
-      }
-
-      /* Print styles */
-      @media print {
-        .nav-container,
-        .print-hidden {
-          display: none !important;
-        }
-
-        .slide {
-          position: relative !important;
-          opacity: 1 !important;
-          visibility: visible !important;
-          page-break-after: always;
-          height: auto !important;
-          min-height: 100vh;
-        }
-
-        body {
-          overflow: visible;
-        }
-      }
-
-      /* Responsive */
-      @media (max-width: 768px) {
-        .slide-content {
-          padding: 2rem 1.5rem;
-        }
-
-        .nav-container {
-          bottom: 1rem;
-          padding: 0.5rem 1rem;
-        }
-
-        .price-large {
-          font-size: 1.5rem;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .slide,
-        .nav-btn,
-        .card-hover,
-        .dot {
-          transition: none !important;
-        }
-
-        .slide.active .animate-item,
-        .slide.active .animate-scale {
-          animation: none !important;
-          opacity: 1 !important;
-          transform: none !important;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <!-- Slide 1: Cover -->
@@ -1294,60 +944,60 @@
       <div class="absolute inset-0 pattern-grid"></div>
 
       <div class="slide-content relative z-10">
-        <div class="mb-4 animate-item opacity-0">
+        <div class="mb-3 md:mb-4 animate-item opacity-0">
           <span
-            class="text-sm font-semibold tracking-wider gold-accent uppercase"
+            class="text-xs md:text-sm font-semibold tracking-wider gold-accent uppercase"
             >Terms</span
           >
         </div>
 
         <h2
-          class="text-4xl md:text-5xl font-bold navy-text mb-12 animate-item opacity-0"
+          class="text-3xl md:text-4xl lg:text-5xl font-bold navy-text mb-6 md:mb-12 animate-item opacity-0"
           style="font-family: &quot;Outfit&quot;, sans-serif"
         >
           Payment <span class="gold-accent">Terms</span>
         </h2>
 
-        <div class="max-w-3xl">
+        <div class="max-w-3xl mx-auto">
           <div class="flex flex-col md:flex-row gap-6 mb-8">
             <div
-              class="flex-1 bg-white rounded-2xl p-8 premium-shadow text-center animate-item opacity-0"
+              class="flex-1 bg-white rounded-2xl p-6 md:p-8 premium-shadow text-center animate-item opacity-0"
             >
               <div
-                class="w-16 h-16 rounded-full gold-bg flex items-center justify-center mx-auto mb-4"
+                class="w-12 h-12 md:w-16 md:h-16 rounded-full gold-bg flex items-center justify-center mx-auto mb-4"
               >
-                <span class="text-2xl font-bold" style="color: var(--navy)"
+                <span class="text-xl md:text-2xl font-bold" style="color: var(--navy)"
                   >1</span
                 >
               </div>
               <h3
-                class="font-semibold navy-text text-xl mb-2"
+                class="font-semibold navy-text text-lg md:text-xl mb-2"
                 style="font-family: &quot;Outfit&quot;, sans-serif"
               >
                 50% Advance
               </h3>
-              <p class="text-gray-600">
+              <p class="text-gray-600 text-sm md:text-base">
                 To commence project work and initiate development
               </p>
             </div>
 
             <div
-              class="flex-1 bg-white rounded-2xl p-8 premium-shadow text-center animate-item opacity-0"
+              class="flex-1 bg-white rounded-2xl p-6 md:p-8 premium-shadow text-center animate-item opacity-0"
             >
               <div
-                class="w-16 h-16 rounded-full gold-bg flex items-center justify-center mx-auto mb-4"
+                class="w-12 h-12 md:w-16 md:h-16 rounded-full gold-bg flex items-center justify-center mx-auto mb-4"
               >
-                <span class="text-2xl font-bold" style="color: var(--navy)"
+                <span class="text-xl md:text-2xl font-bold" style="color: var(--navy)"
                   >2</span
                 >
               </div>
               <h3
-                class="font-semibold navy-text text-xl mb-2"
+                class="font-semibold navy-text text-lg md:text-xl mb-2"
                 style="font-family: &quot;Outfit&quot;, sans-serif"
               >
                 50% Before Go-Live
               </h3>
-              <p class="text-gray-600">
+              <p class="text-gray-600 text-sm md:text-base">
                 Final payment before website launch and deployment
               </p>
             </div>
@@ -1355,40 +1005,40 @@
 
           <!-- Timeline -->
           <div
-            class="bg-white rounded-2xl p-8 premium-shadow animate-item opacity-0"
+            class="bg-white rounded-2xl p-6 md:p-8 premium-shadow animate-item opacity-0"
           >
             <h3
-              class="font-semibold navy-text mb-6"
+              class="font-semibold navy-text mb-6 text-lg md:text-xl"
               style="font-family: &quot;Outfit&quot;, sans-serif"
             >
               Payment Timeline
             </h3>
 
             <div class="relative">
-              <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0 mb-2">
+                <div class="flex items-center gap-2 md:gap-3">
                   <div
-                    class="w-10 h-10 rounded-full navy-bg flex items-center justify-center text-white font-semibold"
+                    class="w-8 h-8 md:w-10 md:h-10 rounded-full navy-bg flex items-center justify-center text-white font-semibold text-sm md:text-base flex-shrink-0"
                   >
                     1
                   </div>
-                  <span class="font-medium navy-text">Project Kickoff</span>
+                  <span class="font-medium navy-text text-sm md:text-base">Project Kickoff</span>
                 </div>
-                <span class="price-tag">50% Payment</span>
+                <span class="price-tag text-xs md:text-sm ml-8 sm:ml-0">50% Payment</span>
               </div>
 
-              <div class="ml-5 h-12 w-0.5 bg-gray-200 my-2"></div>
+              <div class="ml-4 md:ml-5 h-8 md:h-12 w-0.5 bg-gray-200 my-2"></div>
 
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0">
+                <div class="flex items-center gap-2 md:gap-3">
                   <div
-                    class="w-10 h-10 rounded-full navy-bg flex items-center justify-center text-white font-semibold"
+                    class="w-8 h-8 md:w-10 md:h-10 rounded-full navy-bg flex items-center justify-center text-white font-semibold text-sm md:text-base flex-shrink-0"
                   >
                     2
                   </div>
-                  <span class="font-medium navy-text">Website Launch</span>
+                  <span class="font-medium navy-text text-sm md:text-base">Website Launch</span>
                 </div>
-                <span class="price-tag">50% Payment</span>
+                <span class="price-tag text-xs md:text-sm ml-8 sm:ml-0">50% Payment</span>
               </div>
             </div>
           </div>
@@ -1531,18 +1181,18 @@
           </div>
         </div>
 
-        <div class="mt-8 flex items-center gap-6 animate-item opacity-0">
+        <div class="mt-8 flex flex-wrap items-center gap-4 md:gap-6 animate-item opacity-0">
           <div class="flex items-center gap-2">
-            <i data-lucide="handshake" class="w-5 h-5 gold-accent"></i>
-            <span class="text-gray-700 font-medium">Long-term Partnership</span>
+            <i data-lucide="handshake" class="w-4 h-4 md:w-5 md:h-5 gold-accent"></i>
+            <span class="text-gray-700 font-medium text-sm md:text-base">Long-term Partnership</span>
           </div>
           <div class="flex items-center gap-2">
-            <i data-lucide="clock" class="w-5 h-5 gold-accent"></i>
-            <span class="text-gray-700 font-medium">Quick Response Time</span>
+            <i data-lucide="clock" class="w-4 h-4 md:w-5 md:h-5 gold-accent"></i>
+            <span class="text-gray-700 font-medium text-sm md:text-base">Quick Response Time</span>
           </div>
           <div class="flex items-center gap-2">
-            <i data-lucide="users" class="w-5 h-5 gold-accent"></i>
-            <span class="text-gray-700 font-medium"
+            <i data-lucide="users" class="w-4 h-4 md:w-5 md:h-5 gold-accent"></i>
+            <span class="text-gray-700 font-medium text-sm md:text-base"
               >Dedicated Support Team</span
             >
           </div>
@@ -1555,39 +1205,39 @@
       <div class="absolute inset-0 pattern-grid"></div>
 
       <div class="slide-content relative z-10">
-        <div class="mb-4 animate-item opacity-0">
+        <div class="mb-3 md:mb-4 animate-item opacity-0">
           <span
-            class="text-sm font-semibold tracking-wider gold-accent uppercase"
+            class="text-xs md:text-sm font-semibold tracking-wider gold-accent uppercase"
             >Schedule</span
           >
         </div>
 
         <h2
-          class="text-4xl md:text-5xl font-bold navy-text mb-12 animate-item opacity-0"
+          class="text-3xl md:text-4xl lg:text-5xl font-bold navy-text mb-6 md:mb-12 animate-item opacity-0"
           style="font-family: &quot;Outfit&quot;, sans-serif"
         >
           Project <span class="gold-accent">Timeline</span>
         </h2>
 
-        <div class="max-w-4xl">
-          <div class="space-y-8">
+        <div class="max-w-4xl mx-auto w-full">
+          <div class="space-y-6 md:space-y-8">
             <!-- Basic Package Timeline -->
             <div
-              class="bg-white rounded-2xl p-8 premium-shadow animate-item opacity-0"
+              class="bg-white rounded-2xl p-6 md:p-8 premium-shadow animate-item opacity-0"
             >
               <div
-                class="flex flex-col md:flex-row md:items-center justify-between mb-6"
+                class="flex flex-col md:flex-row md:items-center justify-between mb-4 md:mb-6 gap-3"
               >
-                <div>
+                <div class="flex-1">
                   <h3
-                    class="font-semibold navy-text text-xl mb-1"
+                    class="font-semibold navy-text text-lg md:text-xl mb-1"
                     style="font-family: &quot;Outfit&quot;, sans-serif"
                   >
                     Basic Website Package
                   </h3>
-                  <p class="text-gray-500">Package 1</p>
+                  <p class="text-gray-500 text-sm">Package 1</p>
                 </div>
-                <div class="price-tag text-lg mt-4 md:mt-0">7-10 Days</div>
+                <div class="price-tag text-sm md:text-lg mt-0">7-10 Days</div>
               </div>
 
               <div class="flex items-center gap-2">
@@ -1601,7 +1251,7 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-5 gap-2 mt-4 text-sm text-gray-500">
+              <div class="grid grid-cols-3 md:grid-cols-5 gap-2 mt-4 text-xs md:text-sm text-gray-500">
                 <div class="text-center">Planning</div>
                 <div class="text-center">Design</div>
                 <div class="text-center">Development</div>
@@ -1612,21 +1262,21 @@
 
             <!-- Admin Panel Timeline -->
             <div
-              class="bg-white rounded-2xl p-8 premium-shadow animate-item opacity-0"
+              class="bg-white rounded-2xl p-6 md:p-8 premium-shadow animate-item opacity-0"
             >
               <div
-                class="flex flex-col md:flex-row md:items-center justify-between mb-6"
+                class="flex flex-col md:flex-row md:items-center justify-between mb-4 md:mb-6 gap-3"
               >
-                <div>
+                <div class="flex-1">
                   <h3
-                    class="font-semibold navy-text text-xl mb-1"
+                    class="font-semibold navy-text text-lg md:text-xl mb-1"
                     style="font-family: &quot;Outfit&quot;, sans-serif"
                   >
                     Website + Admin Panel
                   </h3>
-                  <p class="text-gray-500">Package 2</p>
+                  <p class="text-gray-500 text-sm">Package 2</p>
                 </div>
-                <div class="price-tag text-lg mt-4 md:mt-0">15-20 Days</div>
+                <div class="price-tag text-sm md:text-lg mt-0">15-20 Days</div>
               </div>
 
               <div class="flex items-center gap-2">
@@ -1647,7 +1297,7 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-6 gap-2 mt-4 text-sm text-gray-500">
+              <div class="grid grid-cols-3 md:grid-cols-6 gap-2 mt-4 text-xs md:text-sm text-gray-500">
                 <div class="text-center">Planning</div>
                 <div class="text-center">Design</div>
                 <div class="text-center">Development</div>
@@ -1659,7 +1309,7 @@
 
             <!-- School Management Timeline -->
             <div
-              class="rounded-2xl p-8 animate-item opacity-0"
+              class="rounded-2xl p-6 md:p-8 animate-item opacity-0"
               style="
                 background: linear-gradient(
                   135deg,
@@ -1669,19 +1319,19 @@
               "
             >
               <div
-                class="flex flex-col md:flex-row md:items-center justify-between mb-6"
+                class="flex flex-col md:flex-row md:items-center justify-between mb-4 md:mb-6 gap-3"
               >
-                <div>
+                <div class="flex-1">
                   <h3
-                    class="font-semibold text-white text-xl mb-1"
+                    class="font-semibold text-white text-lg md:text-xl mb-1"
                     style="font-family: &quot;Outfit&quot;, sans-serif"
                   >
                     Complete School Management System
                   </h3>
-                  <p class="text-white/60">Package 3 - Premium</p>
+                  <p class="text-white/60 text-sm">Package 3 - Premium</p>
                 </div>
                 <div
-                  class="bg-white/20 rounded-lg px-4 py-2 text-white font-semibold mt-4 md:mt-0"
+                  class="bg-white/20 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-white font-semibold text-sm md:text-base mt-0"
                 >
                   25-30 Days
                 </div>
@@ -1698,7 +1348,7 @@
                 </div>
               </div>
 
-              <p class="text-white/80 mt-4 text-sm">
+              <p class="text-white/80 mt-4 text-xs md:text-sm">
                 Includes website development, software setup, data migration,
                 staff training, and complete system deployment.
               </p>
@@ -1745,55 +1395,55 @@
         </h2>
 
         <p
-          class="text-xl text-gray-600 max-w-2xl mx-auto mb-12 animate-item opacity-0"
+          class="text-base md:text-xl text-gray-600 max-w-2xl mx-auto mb-8 md:mb-12 px-4 animate-item opacity-0"
         >
           Partner with WebTech Studio to transform your school's digital
           presence and streamline operations.
         </p>
 
         <div
-          class="bg-white rounded-2xl p-8 premium-shadow max-w-2xl mx-auto animate-item opacity-0"
+          class="bg-white rounded-2xl p-6 md:p-8 premium-shadow max-w-2xl mx-auto animate-item opacity-0"
         >
           <h3
-            class="font-semibold navy-text text-xl mb-6"
+            class="font-semibold navy-text text-lg md:text-xl mb-4 md:mb-6"
             style="font-family: &quot;Outfit&quot;, sans-serif"
           >
             Contact Us
           </h3>
 
-          <div class="grid md:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
             <div class="text-center">
               <div
-                class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center mx-auto mb-3"
+                class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-blue-50 flex items-center justify-center mx-auto mb-3"
               >
                 <i
                   data-lucide="globe"
-                  class="w-6 h-6"
+                  class="w-5 h-5 md:w-6 md:h-6"
                   style="color: var(--navy)"
                 ></i>
               </div>
-              <p class="text-gray-600 text-sm">Website</p>
-              <p class="font-medium navy-text">www.webtechstudio.in</p>
+              <p class="text-gray-600 text-xs md:text-sm">Website</p>
+              <p class="font-medium navy-text text-sm md:text-base break-words">www.webtechstudio.in</p>
             </div>
 
             <div class="text-center">
               <div
-                class="w-12 h-12 rounded-lg bg-green-50 flex items-center justify-center mx-auto mb-3"
+                class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-green-50 flex items-center justify-center mx-auto mb-3"
               >
-                <i data-lucide="mail" class="w-6 h-6 text-green-600"></i>
+                <i data-lucide="mail" class="w-5 h-5 md:w-6 md:h-6 text-green-600"></i>
               </div>
-              <p class="text-gray-600 text-sm">Email</p>
-              <p class="font-medium navy-text">info@webtechstudio.in</p>
+              <p class="text-gray-600 text-xs md:text-sm">Email</p>
+              <p class="font-medium navy-text text-sm md:text-base break-words">info@webtechstudio.in</p>
             </div>
 
             <div class="text-center">
               <div
-                class="w-12 h-12 rounded-lg bg-orange-50 flex items-center justify-center mx-auto mb-3"
+                class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-orange-50 flex items-center justify-center mx-auto mb-3"
               >
-                <i data-lucide="phone" class="w-6 h-6 text-orange-600"></i>
+                <i data-lucide="phone" class="w-5 h-5 md:w-6 md:h-6 text-orange-600"></i>
               </div>
-              <p class="text-gray-600 text-sm">Phone</p>
-              <p class="font-medium navy-text">+91 63982 17416</p>
+              <p class="text-gray-600 text-xs md:text-sm">Phone</p>
+              <p class="font-medium navy-text text-sm md:text-base">+91 63982 17416</p>
             </div>
           </div>
         </div>
@@ -1835,163 +1485,12 @@
 
     <!-- Slide counter -->
     <div
-      class="fixed top-6 right-6 bg-white px-4 py-2 rounded-full premium-shadow text-sm font-medium navy-text print-hidden"
+      class="fixed top-3 right-3 md:top-6 md:right-6 bg-white px-3 py-1.5 md:px-4 md:py-2 rounded-full premium-shadow text-xs md:text-sm font-medium navy-text print-hidden z-50"
       style="font-family: &quot;Outfit&quot;, sans-serif"
     >
       <span id="currentSlide">1</span> / <span id="totalSlides">12</span>
     </div>
 
-    <script>
-      // Initialize Lucide icons
-      lucide.createIcons();
-
-      // Slide navigation
-      const slides = document.querySelectorAll(".slide");
-      const totalSlides = slides.length;
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      const slideIndicator = document.getElementById("slideIndicator");
-      const currentSlideEl = document.getElementById("currentSlide");
-      const totalSlidesEl = document.getElementById("totalSlides");
-      const printBtn = document.getElementById("printBtn");
-      const fullscreenBtn = document.getElementById("fullscreenBtn");
-
-      let currentSlide = 0;
-
-      // Set total slides
-      totalSlidesEl.textContent = totalSlides;
-
-      // Create indicator dots
-      for (let i = 0; i < totalSlides; i++) {
-        const dot = document.createElement("div");
-        dot.className = `dot ${i === 0 ? "active" : ""}`;
-        dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
-        dot.setAttribute("role", "button");
-        dot.setAttribute("tabindex", "0");
-        dot.addEventListener("click", () => goToSlide(i));
-        dot.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            goToSlide(i);
-          }
-        });
-        slideIndicator.appendChild(dot);
-      }
-
-      function updateSlide() {
-        slides.forEach((slide, index) => {
-          slide.classList.toggle("active", index === currentSlide);
-        });
-
-        // Update dots
-        document.querySelectorAll(".dot").forEach((dot, index) => {
-          dot.classList.toggle("active", index === currentSlide);
-        });
-
-        // Update counter
-        currentSlideEl.textContent = currentSlide + 1;
-
-        // Update button states
-        prevBtn.disabled = currentSlide === 0;
-        nextBtn.disabled = currentSlide === totalSlides - 1;
-
-        // Re-init icons for the new slide
-        lucide.createIcons();
-      }
-
-      function goToSlide(index) {
-        if (index >= 0 && index < totalSlides) {
-          currentSlide = index;
-          updateSlide();
-        }
-      }
-
-      function nextSlide() {
-        if (currentSlide < totalSlides - 1) {
-          currentSlide++;
-          updateSlide();
-        }
-      }
-
-      function prevSlide() {
-        if (currentSlide > 0) {
-          currentSlide--;
-          updateSlide();
-        }
-      }
-
-      // Event listeners
-      prevBtn.addEventListener("click", prevSlide);
-      nextBtn.addEventListener("click", nextSlide);
-
-      // Keyboard navigation
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " ") {
-          e.preventDefault();
-          nextSlide();
-        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-          e.preventDefault();
-          prevSlide();
-        } else if (e.key === "Home") {
-          e.preventDefault();
-          goToSlide(0);
-        } else if (e.key === "End") {
-          e.preventDefault();
-          goToSlide(totalSlides - 1);
-        }
-      });
-
-      // Print functionality
-      printBtn.addEventListener("click", () => {
-        window.print();
-      });
-
-      // Fullscreen functionality
-      fullscreenBtn.addEventListener("click", () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch((err) => {
-            console.log("Fullscreen not supported");
-          });
-        } else {
-          document.exitFullscreen();
-        }
-      });
-
-      // Touch/swipe support
-      let touchStartX = 0;
-      let touchEndX = 0;
-
-      document.addEventListener(
-        "touchstart",
-        (e) => {
-          touchStartX = e.changedTouches[0].screenX;
-        },
-        { passive: true },
-      );
-
-      document.addEventListener(
-        "touchend",
-        (e) => {
-          touchEndX = e.changedTouches[0].screenX;
-          handleSwipe();
-        },
-        { passive: true },
-      );
-
-      function handleSwipe() {
-        const swipeThreshold = 50;
-        const diff = touchStartX - touchEndX;
-
-        if (Math.abs(diff) > swipeThreshold) {
-          if (diff > 0) {
-            nextSlide();
-          } else {
-            prevSlide();
-          }
-        }
-      }
-
-      // Initialize first slide
-      updateSlide();
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>
